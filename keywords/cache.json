@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-22T17:19:41.359Z",
-  "totalKeywords": 225,
+  "updatedAt": "2026-11-29T18:07:33.819Z",
+  "totalKeywords": 230,
   "bySymptom": {
     "肩こり": [
       {
@@ -644,17 +644,6 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 譚ｱ莠ｬ",
-        "coreSymptom": "姿勢",
-        "sources": [
-          "autocomplete"
-        ],
-        "volume": 0,
-        "isLocal": false,
-        "isTarget": false,
-        "score": 2
-      },
-      {
         "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 縺翫☆縺吶ａ",
         "coreSymptom": "姿勢",
         "sources": [
@@ -666,7 +655,18 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 螟ｧ髦ｪ",
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 譚ｱ莠ｬ",
+        "coreSymptom": "姿勢",
+        "sources": [
+          "autocomplete"
+        ],
+        "volume": 0,
+        "isLocal": false,
+        "isTarget": false,
+        "score": 2
+      },
+      {
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 菫晞匱驕ｩ逕ｨ",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -724,7 +724,7 @@
         "score": 2
       },
       {
-        "term": "髟ｷ蟯｡蟶� 謨ｴ菴� 鬪ｨ逶､遏ｯ豁｣",
+        "term": "髟ｷ蟯｡蟶� 謨ｴ菴�+鬪ｨ逶､遏ｯ豁｣",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -801,7 +801,7 @@
         "score": 2
       },
       {
-        "term": "髟ｷ蟯｡ 謨ｴ菴� 鬪ｨ逶､ 遏ｯ豁｣",
+        "term": "髟ｷ蟯｡ 謨ｴ菴� 鬪ｨ逶､遏ｯ豁｣",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -845,29 +845,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 諢丞袖縺ｪ縺�",
-        "coreSymptom": "骨盤矯正",
-        "sources": [
-          "autocomplete"
-        ],
-        "volume": 0,
-        "isLocal": false,
-        "isTarget": false,
-        "score": 2
-      },
-      {
         "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｹ繝医Ξ繝�メ",
-        "coreSymptom": "骨盤矯正",
-        "sources": [
-          "autocomplete"
-        ],
-        "volume": 0,
-        "isLocal": false,
-        "isTarget": false,
-        "score": 2
-      },
-      {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -889,7 +867,29 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繝吶Ν繝�",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
+        "coreSymptom": "骨盤矯正",
+        "sources": [
+          "autocomplete"
+        ],
+        "volume": 0,
+        "isLocal": false,
+        "isTarget": false,
+        "score": 2
+      },
+      {
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 縺�▽縺ｾ縺ｧ",
+        "coreSymptom": "骨盤矯正",
+        "sources": [
+          "autocomplete"
+        ],
+        "volume": 0,
+        "isLocal": false,
+        "isTarget": false,
+        "score": 2
+      },
+      {
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 諢丞袖縺ｪ縺�",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
