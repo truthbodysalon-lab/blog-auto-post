@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T01:15:34.469Z",
-  "totalKeywords": 226,
+  "updatedAt": "2026-12-20T15:25:29.492Z",
+  "totalKeywords": 225,
   "bySymptom": {
     "肩こり": [
       {
@@ -206,7 +206,7 @@
         "score": 2
       },
       {
-        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 謨ｴ鬪ｨ髯｢",
+        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 繝槭ャ繧ｵ繝ｼ繧ｸ",
         "coreSymptom": "肩こり",
         "sources": [
           "autocomplete"
@@ -217,7 +217,7 @@
         "score": 2
       },
       {
-        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 繝槭ャ繧ｵ繝ｼ繧ｸ",
+        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 謨ｴ鬪ｨ髯｢ 縺ｩ縺｣縺｡",
         "coreSymptom": "肩こり",
         "sources": [
           "autocomplete"
@@ -236,7 +236,7 @@
           "anchor",
           "aramaki"
         ],
-        "volume": 720,
+        "volume": 1980,
         "isLocal": false,
         "isTarget": true,
         "score": 81
@@ -655,7 +655,7 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 菫晞匱驕ｩ逕ｨ",
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 豐ｻ繧�",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -666,7 +666,7 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 豐ｻ繧�",
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 謨ｴ蠖｢螟也ｧ� 縺ｩ縺｣縺｡",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -846,7 +846,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 菫晞匱驕ｩ逕ｨ",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -857,7 +857,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 菫晞匱驕ｩ逕ｨ",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -879,7 +879,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繝吶Ν繝�",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 縺�▽縺ｾ縺ｧ",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -890,7 +890,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 縺�▽縺ｾ縺ｧ",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 菴募屓騾壹≧",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
