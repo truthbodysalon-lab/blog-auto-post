@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T15:25:29.492Z",
-  "totalKeywords": 225,
+  "updatedAt": "2026-12-27T16:30:24.565Z",
+  "totalKeywords": 224,
   "bySymptom": {
     "肩こり": [
       {
@@ -206,7 +206,7 @@
         "score": 2
       },
       {
-        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 繝槭ャ繧ｵ繝ｼ繧ｸ",
+        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 謨ｴ鬪ｨ髯｢",
         "coreSymptom": "肩こり",
         "sources": [
           "autocomplete"
@@ -217,7 +217,7 @@
         "score": 2
       },
       {
-        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 謨ｴ鬪ｨ髯｢ 縺ｩ縺｣縺｡",
+        "term": "閧ｩ縺薙ｊ 謨ｴ菴� 繝槭ャ繧ｵ繝ｼ繧ｸ",
         "coreSymptom": "肩こり",
         "sources": [
           "autocomplete"
@@ -523,7 +523,7 @@
         "score": 2
       },
       {
-        "term": "譁ｰ貎� 蟶� 謨ｴ菴� 蟋ｿ蜍｢ 遏ｯ豁｣",
+        "term": "譁ｰ貎溷ｸ� 謨ｴ菴� 蟋ｿ蜍｢遏ｯ豁｣",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -600,7 +600,7 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 謨ｴ鬪ｨ縺ｩ縺｣縺｡",
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴薙〒豐ｻ繧�",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -611,7 +611,7 @@
         "score": 2
       },
       {
-        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴薙〒豐ｻ繧�",
+        "term": "繧ｹ繝医Ξ繝ｼ繝医ロ繝�け 謨ｴ菴� 謨ｴ鬪ｨ縺ｩ縺｣縺｡",
         "coreSymptom": "姿勢",
         "sources": [
           "autocomplete"
@@ -846,7 +846,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 菫晞匱驕ｩ逕ｨ",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -857,7 +857,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繧ｬ繝ｼ繝峨Ν",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 菫晞匱驕ｩ逕ｨ",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
@@ -879,7 +879,7 @@
         "score": 2
       },
       {
-        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 縺�▽縺ｾ縺ｧ",
+        "term": "逕｣蠕� 鬪ｨ逶､遏ｯ豁｣ 繝吶Ν繝�",
         "coreSymptom": "骨盤矯正",
         "sources": [
           "autocomplete"
