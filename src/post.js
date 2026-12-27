@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { pickRandomImage } from './images.js';
+import { pickArticleImage, withLeadImage, markImageUsed } from './article-image.js';
 
 export async function postBlog(page, article) {
   const {
@@ -52,7 +52,8 @@ export async function postBlog(page, article) {
     }
   }, { slug, title, description, keywords, h1Text });
 
-  await setEditorHtml(page, bodyHtml);
+  const image = pickArticleImage(title, keywords);
+  await setEditorHtml(page, withLeadImage(bodyHtml, image, title));
 
   if (category) {
     await page.evaluate((cat) => {
@@ -88,12 +89,8 @@ export async function postBlog(page, article) {
     console.log(`📅 公開日時設定: ${article.publishAt}`);
   }
 
-  if (process.env.SKIP_IMAGE !== 'true') {
-    const eyecatchImage = pickRandomImage();
-    if (eyecatchImage) {
-      await setEyecatchImage(page, eyecatchImage);
-    }
-  }
+  // SKIP_IMAGE は使わない（無作為に選んでいた頃の停止スイッチ。題に合う自前の絵だけを使うので常に付ける）
+  await setEyecatchImage(page, image);
 
   await page.screenshot({ path: `debug-before-submit-${Date.now()}.png`, fullPage: true });
 
@@ -129,6 +126,7 @@ export async function postBlog(page, article) {
   await page.waitForTimeout(6000); // CMS側の保存・リダイレクト完了を待つ
 
   const afterUrl = page.url();
+  if (afterUrl !== beforeUrl) markImageUsed(image.filename);
   await page.screenshot({ path: `debug-after-submit-${Date.now()}.png`, fullPage: true });
 
   console.log('📡 POSTリクエスト:', networkRequests);
