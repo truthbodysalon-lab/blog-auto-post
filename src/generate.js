@@ -75,6 +75,16 @@ function safeRead(filePath, maxChars = 3000) {
   try { return fs.readFileSync(filePath, 'utf8').slice(0, maxChars); } catch { return ''; }
 }
 
+/** 毎週更新の「伸びている記事の型」メモ。無い・21日より古い・壊れている時は空文字＝従来どおり書く（2026-12-27） */
+export function loadArticleModel(now = new Date()) {
+  try {
+    const text = fs.readFileSync(new URL('./article-models.md', import.meta.url), 'utf8');
+    const m = text.match(/更新日: (\d{4}-\d{2}-\d{2})/);
+    if (!m || Math.abs(now - new Date(`${m[1]}T00:00:00+09:00`)) > 21 * 86400000) return '';
+    return `\n## 【検索で上に出ている記事の型（毎週の調査）】\n並べ方・長さ・見せ方だけを取り入れ、他の人の文章は写さない。この指示の他のルールと食い違うときは、他のルールを優先する。\n${text.replace(/^#.*\n/, '').trim().slice(0, 2500)}\n`;
+  } catch { return ''; }
+}
+
 function listFilesByPattern(dir, pattern) {
   try { return fs.readdirSync(dir).filter(f => pattern.test(f)).sort().reverse(); } catch { return []; }
 }
@@ -183,6 +193,9 @@ ${headacheTopic || /頭痛/.test(`${topic.symptom || ''}`) ? `- ★必須★ 本
   let reactionCtx = '';
   try { reactionCtx = reactionPromptBlock(topic); } catch { reactionCtx = ''; }
 
+  // 毎週の「伸びている記事の型」（src/article-models.md・無い／21日より古い時は空文字）
+  const modelCtx = loadArticleModel();
+
   const prompt = `
 あなたはプロのWebライター兼SEO専門家です。
 整体院トゥルース（新潟県長岡市）のブログ記事を、以下の【SEO特化7ステップ方式】で作成してください。
@@ -198,7 +211,7 @@ ${clusterCtx}
 - 切り口: ${topic.angle}（${topic.angleDesc}）
 - 想定読者: ${topic.lifestyle}
 - 季節・トレンド: ${topic.seasonal}（現在 ${dateStr}）
-${pillarCtx}${katakoriCtx}${reactionCtx}${guardNote}
+${pillarCtx}${katakoriCtx}${reactionCtx}${modelCtx}${guardNote}
 ---
 
 ## 【参考: 患者の実際の悩み】
