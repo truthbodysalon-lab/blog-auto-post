@@ -332,6 +332,7 @@ export function generateDailyTopics(count = 10, opts = {}) {
     // 反応型の枠（頭痛の枠）: 自社サイトで反応が良かった「身近な題材×頭痛」の型で書く。
     // keywords/cms-reactions.json が無い・古い日は何もしない（従来どおり）
     let reactionSlot = false;
+    let reactionId = null;
     try {
       const headacheOrdinal = DAY_PLAN.slice(0, slotIdx).filter(c => c === '頭痛').length;
       const rx = pickReactionTopic(core, { dayIndex: clock.dayIndex, headacheOrdinal, history: loadHistory(), now: opts.now || new Date() });
@@ -341,6 +342,7 @@ export function generateDailyTopics(count = 10, opts = {}) {
         subtopicId = null; // クラスターの巡回には数えない
         symptomVariant = rx.theme;
         reactionSlot = true;
+        reactionId = rx.id;
         // 手本の記事はすべて「疑問に答える解説」型。作り話の体験談（事例ストーリー）や来店誘導の切り口は使わない
         const rxAngles = ANGLES.filter(a => ['原因解説', 'Q&A形式', 'セルフケア', '失敗談・落とし穴', '解剖学解説'].includes(a.name));
         angle = rxAngles[(clock.dayIndex + headacheOrdinal) % rxAngles.length];
@@ -376,6 +378,7 @@ export function generateDailyTopics(count = 10, opts = {}) {
       subtopicTheme,
       subtopicId,
       reactionSlot,
+      reactionId,
     });
   }
 

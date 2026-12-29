@@ -8,6 +8,7 @@ import { generateDailyTopics, appendHistory, recordTopicPosted } from './topics.
 import { notify, notifySuccess, notifyError, notifyWarn, writeLog } from './notify.js';
 import { publishGateProblems } from './publish-gate.js';
 import { recordRejection, REJECT_DAYS } from './topic-memory.js';
+import { loadListTitles, chooseListTitle, alreadyRegistered } from './list-title-guard.js';
 
 const MAX_POST_RETRIES = 3;
 const MAX_GEN_RETRIES = 3; // 2026-11-11: 2→3・待ちを30秒単位に（通信の一時障害で全件失敗が続いた）
@@ -50,6 +51,13 @@ async function generateWithRetry(topic) {
 async function postWithRetry(page, article) {
   for (let attempt = 1; attempt <= MAX_POST_RETRIES; attempt++) {
     try {
+      // 2026-12-29: 同じ記事が2回登録される（URLに -2 が付く）のを防ぐ。一覧を読めない時の送り直しはしない
+      const registered = await alreadyRegistered(page, article);
+      if (registered) {
+        writeLog('WARN', `一覧に同じ記事があるので送り直さない: ${article.naviName} (${article.publishAt})`);
+        return { urlChanged: true, alreadyRegistered: true };
+      }
+      if (registered === null && attempt > 1) return { urlChanged: false, retryFailed: true };
       const result = await postBlog(page, article);
       if (result.urlChanged) return result;
 
@@ -62,7 +70,10 @@ async function postWithRetry(page, article) {
       await page.waitForTimeout(2500);
     } catch (e) {
       writeLog('WARN', `投稿例外 (試行${attempt}/${MAX_POST_RETRIES})`, { title: article.title, error: e.message });
-      if (attempt === MAX_POST_RETRIES) throw e;
+      if (attempt === MAX_POST_RETRIES) {
+        if (await alreadyRegistered(page, article).catch(() => null)) return { urlChanged: true, alreadyRegistered: true };
+        throw e;
+      }
       await new Promise(r => setTimeout(r, 12000)); // CMSの負荷回復待ち
       try {
         await page.goto(process.env.ADMIN_URL, { waitUntil: 'domcontentloaded' });
@@ -154,7 +165,7 @@ async function main() {
     try {
       const article = await generateWithRetry(topic);
       // topic情報を保持（クラスターカバレッジ記録用）
-      article._topic = { coreSymptom: topic.coreSymptom, subtopicId: topic.subtopicId };
+      article._topic = { coreSymptom: topic.coreSymptom, subtopicId: topic.subtopicId, reactionId: topic.reactionId };
       articles.push(article);
       const dir = path.resolve('posts');
       if (!fs.existsSync(dir)) fs.mkdirSync(dir);
@@ -188,11 +199,21 @@ async function main() {
   try {
     await ensureLoggedIn(page);
     writeLog('INFO', 'ログイン成功 → 投稿開始');
+    const listed = await loadListTitles({ onWarn: m => writeLog('WARN', m) });
 
     for (const article of articles) {
       try {
         // 投稿前の最終ゲート: 断定・保証表現／頭痛記事の専用ページ内部リンク
         const gateProblems = publishGateProblems(article);
+        // 2026-12-29: 管理画面の一覧に出る短いタイトルも、直近の記事と重ならないようにする
+        if (!gateProblems.length) {
+          const picked = chooseListTitle(article, listed);
+          if (picked.problem) gateProblems.push(picked.problem);
+          else {
+            if (picked.renamedFrom) writeLog('INFO', `一覧タイトルを変更: ${picked.renamedFrom} → ${picked.naviName}`);
+            article.naviName = picked.naviName;
+          }
+        }
         if (gateProblems.length) {
           failed++;
           gateSkipped++;
@@ -200,15 +221,16 @@ async function main() {
           writeLog('ERROR', `投稿前チェックNGのため投稿しません: ${article.title}`, { problems: gateProblems });
           // 2026-10-31: タイトル類似で弾かれた話題を覚え、同じ時間帯の再実行で同じ話題を言い換えるだけになるのを防ぐ
           if (gateProblems.some(p => String(p).includes('タイトル重複'))) {
-            recordRejection(article._topic?.subtopicId);
-            writeLog('INFO', `弾かれた話題を記録（${REJECT_DAYS}日間は候補から外す）: ${article._topic?.subtopicId || '不明'}`);
+            recordRejection(article._topic?.subtopicId || article._topic?.reactionId);
+            writeLog('INFO', `弾かれた話題を記録（${REJECT_DAYS}日間は候補から外す）: ${article._topic?.subtopicId || article._topic?.reactionId || '不明'}`);
           }
           continue;
         }
         const result = await postWithRetry(page, article);
         if (result?.urlChanged && !result?.retryFailed) {
           success++;
-          appendHistory({ title: article.title, category: article.category, publishAt: article.publishAt });
+          appendHistory({ title: article.title, naviName: article.naviName, category: article.category, publishAt: article.publishAt });
+          listed.push({ title: article.naviName || article.title, at: Date.now() });
           recordTopicPosted(article._topic || {});
           writeLog('INFO', `投稿成功: ${article.title}`, { publishAt: article.publishAt });
         } else {

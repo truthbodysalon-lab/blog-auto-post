@@ -10,6 +10,7 @@
 // =====================================
 import fs from 'fs';
 import path from 'path';
+import { loadRejections, isRecentlyRejected } from './topic-memory.js';
 
 const DATA_FILE = path.resolve('keywords/cms-reactions.json');
 const MAX_AGE_DAYS = 21;
@@ -178,17 +179,23 @@ export function loadReactions(now = new Date()) {
   }
 }
 
-// 頭痛の枠だけ「反応型」。題材はまだ書いていない身近な題材から、日替わりで順番に選ぶ（書き終えた題材は公開済み記事のタイトルに出るので自然に外れる）
-export function pickReactionTopic(core, { dayIndex = 0, headacheOrdinal = 0, history = [], now = new Date() } = {}) {
+// 頭痛の枠だけ「反応型」。まだ書いていない身近な題材があれば、日替わりで順番に選ぶ。
+// 2026-12-29: 全題材を書き終えた後は「いちばん長く書いていない題材」にする。
+//   以前は時間帯だけで決めていたため、同じ時間帯に続けて投稿すると同じ題材（お茶・納豆など）が2〜3本並んだ。
+export function pickReactionTopic(core, { dayIndex = 0, headacheOrdinal = 0, history = [], now = new Date(), rejections = loadRejections() } = {}) {
   if (core !== '頭痛') return null;
   const data = loadReactions(now);
   if (!data) return null;
-  const titles = history.map(h => String(h.title || '')).join('\n');
+  const titles = history.map(h => String(h.title || '')); // 古い順
+  const lastUsed = (s) => titles.reduce((last, t, i) => (s.re.test(t) ? i : last), -1);
   const covered = new Set(data.coveredSubjects || []);
-  const pool = REACTION_SUBJECTS.filter(s => !covered.has(s.label) && !s.re.test(titles));
-  const list = pool.length ? pool : REACTION_SUBJECTS; // 全部書き終えたら最初から（重複はタイトル類似の門前払いが止める）
-  const s = list[(dayIndex * REACTION_PER_DAY + headacheOrdinal) % list.length];
-  return { keyword: s.kw, theme: `${s.label}と頭痛の関係`, label: s.label };
+  const usable = REACTION_SUBJECTS.filter(s => !isRecentlyRejected(`rx:${s.label}`, rejections, now.getTime()));
+  const fresh = usable.filter(s => !covered.has(s.label) && lastUsed(s) < 0);
+  const s = fresh.length
+    ? fresh[(dayIndex * REACTION_PER_DAY + headacheOrdinal) % fresh.length]
+    : usable.map(x => [lastUsed(x), x]).sort((a, b) => a[0] - b[0])[0]?.[1];
+  if (!s) return null;
+  return { keyword: s.kw, theme: `${s.label}と頭痛の関係`, label: s.label, id: `rx:${s.label}` };
 }
 
 const line = (w) => `- 「${w.title}」（検索クリック${w.clicks}・平均滞在${w.avgDurationSec ?? '—'}秒・主な検索語: ${w.topQueries.slice(0, 3).join(' / ')}）`;
